@@ -1,0 +1,30 @@
+{
+  "scenario": "load_peak",
+  "scenario_cn": "负荷高峰日",
+  "seed": 42,
+  "radius": 1.0,
+  "policy": "rule",
+  "da_solved": 24,
+  "da_valid": true,
+  "relax_total": 0.0,
+  "lmp_mean": 0.5106999999999999,
+  "lmp_spread": 0.1064,
+  "profit_total": 18066.01014738588,
+  "profit_market": -19860.53877370143,
+  "retail_rev": 37926.54892108731,
+  "profit_by_agent": [
+    -3597.963705361366,
+    130.1769030561192,
+    -12794.78826603482,
+    -3597.963705361366
+  ],
+  "vmin": 0.9532993376601049,
+  "vmax": 1.04,
+  "viol_steps": 0,
+  "n_steps": 96,
+  "emission": 18.670856653016827,
+  "carbon_cash_total": 43.47956212388054,
+  "carbon_shortfall": 4.864098514475874,
+  "carbon_penalty": 1459.2295543427622,
+  "elapsed": 0.6478641033172607
+}

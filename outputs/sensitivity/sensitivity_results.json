@@ -1,0 +1,293 @@
+[
+  {
+    "group": "碳价水平",
+    "scenario": "carbon_volatile",
+    "level": "低(50元/t)",
+    "param": 50.0,
+    "primary_metric_name": "日内净收益(元)",
+    "primary_metric": 18985.7,
+    "secondary_metric_name": "碳价终值(元/t)",
+    "secondary_metric": 52.77,
+    "detail": {
+      "net_profit_yuan": 18985.7,
+      "carbon_price_final": 52.77,
+      "carbon_cash_yuan": 36.68,
+      "carbon_penalty_yuan": 520.04,
+      "carbon_shortfall_t": 1.7335,
+      "emission_t": 12.6941,
+      "vmin": 0.9603,
+      "vmax": 1.04,
+      "v_viol_hours": 0.0
+    }
+  },
+  {
+    "group": "碳价水平",
+    "scenario": "carbon_volatile",
+    "level": "中(80元/t)",
+    "param": 80.0,
+    "primary_metric_name": "日内净收益(元)",
+    "primary_metric": 18728.4,
+    "secondary_metric_name": "碳价终值(元/t)",
+    "secondary_metric": 84.43,
+    "detail": {
+      "net_profit_yuan": 18728.4,
+      "carbon_price_final": 84.43,
+      "carbon_cash_yuan": 58.69,
+      "carbon_penalty_yuan": 520.04,
+      "carbon_shortfall_t": 1.7335,
+      "emission_t": 12.6941,
+      "vmin": 0.9603,
+      "vmax": 1.04,
+      "v_viol_hours": 0.0
+    }
+  },
+  {
+    "group": "碳价水平",
+    "scenario": "carbon_volatile",
+    "level": "高(150元/t)",
+    "param": 150.0,
+    "primary_metric_name": "日内净收益(元)",
+    "primary_metric": 18127.9,
+    "secondary_metric_name": "碳价终值(元/t)",
+    "secondary_metric": 158.3,
+    "detail": {
+      "net_profit_yuan": 18127.9,
+      "carbon_price_final": 158.3,
+      "carbon_cash_yuan": 110.05,
+      "carbon_penalty_yuan": 520.04,
+      "carbon_shortfall_t": 1.7335,
+      "emission_t": 12.6941,
+      "vmin": 0.9603,
+      "vmax": 1.04,
+      "v_viol_hours": 0.0
+    }
+  },
+  {
+    "group": "新能源渗透率",
+    "scenario": "pv_high",
+    "level": "低(scale=0.15)",
+    "param": 0.15,
+    "primary_metric_name": "日内净收益(元)",
+    "primary_metric": 13476.7,
+    "secondary_metric_name": "最低电压(p.u.)",
+    "secondary_metric": 0.9604,
+    "detail": {
+      "net_profit_yuan": 13476.7,
+      "carbon_price_final": 89.38,
+      "carbon_cash_yuan": 42.29,
+      "carbon_penalty_yuan": 1227.17,
+      "carbon_shortfall_t": 4.0906,
+      "emission_t": 13.286,
+      "vmin": 0.9604,
+      "vmax": 1.04,
+      "v_viol_hours": 0.0
+    }
+  },
+  {
+    "group": "新能源渗透率",
+    "scenario": "pv_high",
+    "level": "中(scale=0.25)",
+    "param": 0.25,
+    "primary_metric_name": "日内净收益(元)",
+    "primary_metric": 19376.4,
+    "secondary_metric_name": "最低电压(p.u.)",
+    "secondary_metric": 0.9623,
+    "detail": {
+      "net_profit_yuan": 19376.4,
+      "carbon_price_final": 80.92,
+      "carbon_cash_yuan": 17.58,
+      "carbon_penalty_yuan": 166.54,
+      "carbon_shortfall_t": 0.5551,
+      "emission_t": 10.5586,
+      "vmin": 0.9623,
+      "vmax": 1.04,
+      "v_viol_hours": 0.0
+    }
+  },
+  {
+    "group": "新能源渗透率",
+    "scenario": "pv_high",
+    "level": "高(scale=0.35)",
+    "param": 0.35,
+    "primary_metric_name": "日内净收益(元)",
+    "primary_metric": 24087.0,
+    "secondary_metric_name": "最低电压(p.u.)",
+    "secondary_metric": 0.9628,
+    "detail": {
+      "net_profit_yuan": 24087.0,
+      "carbon_price_final": 79.08,
+      "carbon_cash_yuan": -0.0,
+      "carbon_penalty_yuan": 0.0,
+      "carbon_shortfall_t": 0.0,
+      "emission_t": 8.7221,
+      "vmin": 0.9628,
+      "vmax": 1.0686,
+      "v_viol_hours": 0.0
+    }
+  },
+  {
+    "group": "线路容量",
+    "scenario": "load_peak",
+    "level": "宽松(0.50)",
+    "param": 0.5,
+    "primary_metric_name": "阻塞时段数(h)",
+    "primary_metric": 0,
+    "secondary_metric_name": "最大节点价差(元/kWh)",
+    "secondary_metric": 0.0,
+    "detail": {
+      "lmp_mean": 0.5063,
+      "lmp_spread_max": 0.0,
+      "blocking_hours": 0,
+      "relax_total": 0.0,
+      "da_vmin": 0.9461
+    }
+  },
+  {
+    "group": "线路容量",
+    "scenario": "load_peak",
+    "level": "正常(0.35)",
+    "param": 0.35,
+    "primary_metric_name": "阻塞时段数(h)",
+    "primary_metric": 4,
+    "secondary_metric_name": "最大节点价差(元/kWh)",
+    "secondary_metric": 0.1071,
+    "detail": {
+      "lmp_mean": 0.5102,
+      "lmp_spread_max": 0.1071,
+      "blocking_hours": 4,
+      "relax_total": 0.0,
+      "da_vmin": 0.9514
+    }
+  },
+  {
+    "group": "线路容量",
+    "scenario": "load_peak",
+    "level": "受限(0.28)",
+    "param": 0.28,
+    "primary_metric_name": "阻塞时段数(h)",
+    "primary_metric": 9,
+    "secondary_metric_name": "最大节点价差(元/kWh)",
+    "secondary_metric": 0.1071,
+    "detail": {
+      "lmp_mean": 0.5319,
+      "lmp_spread_max": 0.1071,
+      "blocking_hours": 9,
+      "relax_total": 0.0,
+      "da_vmin": 0.9672
+    }
+  },
+  {
+    "group": "预测误差幅度",
+    "scenario": "extreme_dev",
+    "level": "小(0.8×)",
+    "param": 0.8,
+    "primary_metric_name": "均值鲁棒相对降本(%)",
+    "primary_metric": -21.56,
+    "secondary_metric_name": "均值鲁棒CVaR95(元)",
+    "secondary_metric": 2512.9,
+    "detail": {
+      "det_cost_mean": 1816.6,
+      "rob_cost_mean": 2208.2,
+      "saving_pct": -21.56,
+      "det_cvar95": 2097.7,
+      "rob_cvar95": 2512.9
+    }
+  },
+  {
+    "group": "预测误差幅度",
+    "scenario": "extreme_dev",
+    "level": "中(1.5×)",
+    "param": 1.5,
+    "primary_metric_name": "均值鲁棒相对降本(%)",
+    "primary_metric": -0.63,
+    "secondary_metric_name": "均值鲁棒CVaR95(元)",
+    "secondary_metric": 3378.9,
+    "detail": {
+      "det_cost_mean": 3008.4,
+      "rob_cost_mean": 3027.3,
+      "saving_pct": -0.63,
+      "det_cvar95": 3698.8,
+      "rob_cvar95": 3378.9
+    }
+  },
+  {
+    "group": "预测误差幅度",
+    "scenario": "extreme_dev",
+    "level": "大(2.2×)",
+    "param": 2.2,
+    "primary_metric_name": "均值鲁棒相对降本(%)",
+    "primary_metric": 3.58,
+    "secondary_metric_name": "均值鲁棒CVaR95(元)",
+    "secondary_metric": 4754.0,
+    "detail": {
+      "det_cost_mean": 4200.2,
+      "rob_cost_mean": 4049.8,
+      "saving_pct": 3.58,
+      "det_cvar95": 5299.8,
+      "rob_cvar95": 4754.0
+    }
+  },
+  {
+    "group": "储能与DR容量",
+    "scenario": "load_peak",
+    "level": "低(0.5×)",
+    "param": 0.5,
+    "primary_metric_name": "日内净收益(元)",
+    "primary_metric": 17817.7,
+    "secondary_metric_name": "碳缺额(t)",
+    "secondary_metric": 5.0527,
+    "detail": {
+      "net_profit_yuan": 17817.7,
+      "carbon_price_final": 84.17,
+      "carbon_cash_yuan": 43.91,
+      "carbon_penalty_yuan": 1515.82,
+      "carbon_shortfall_t": 5.0527,
+      "emission_t": 19.2343,
+      "vmin": 0.9532,
+      "vmax": 1.04,
+      "v_viol_hours": 0.0
+    }
+  },
+  {
+    "group": "储能与DR容量",
+    "scenario": "load_peak",
+    "level": "中(1.0×)",
+    "param": 1.0,
+    "primary_metric_name": "日内净收益(元)",
+    "primary_metric": 18066.0,
+    "secondary_metric_name": "碳缺额(t)",
+    "secondary_metric": 4.8641,
+    "detail": {
+      "net_profit_yuan": 18066.0,
+      "carbon_price_final": 83.89,
+      "carbon_cash_yuan": 43.48,
+      "carbon_penalty_yuan": 1459.23,
+      "carbon_shortfall_t": 4.8641,
+      "emission_t": 18.6709,
+      "vmin": 0.9533,
+      "vmax": 1.04,
+      "v_viol_hours": 0.0
+    }
+  },
+  {
+    "group": "储能与DR容量",
+    "scenario": "load_peak",
+    "level": "高(1.5×)",
+    "param": 1.5,
+    "primary_metric_name": "日内净收益(元)",
+    "primary_metric": 18312.1,
+    "secondary_metric_name": "碳缺额(t)",
+    "secondary_metric": 4.6791,
+    "detail": {
+      "net_profit_yuan": 18312.1,
+      "carbon_price_final": 83.64,
+      "carbon_cash_yuan": 43.06,
+      "carbon_penalty_yuan": 1403.73,
+      "carbon_shortfall_t": 4.6791,
+      "emission_t": 18.1157,
+      "vmin": 0.9534,
+      "vmax": 1.04,
+      "v_viol_hours": 0.0
+    }
+  }
+]

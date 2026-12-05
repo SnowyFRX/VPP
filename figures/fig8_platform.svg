@@ -1,0 +1,295 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="376.92pt" height="239.700609pt" viewBox="0 0 376.92 239.700609" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:date>2026-11-30T22:11:21.957942</dc:date>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.11.2, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 239.700609 
+L 376.92 239.700609 
+L 376.92 0 
+L 0 0 
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 113.124442 86.191569 
+Q 125.853464 86.191569 136.905436 86.191569 
+" clip-path="url(#p0471eea038)" style="fill: none; stroke: #e07b39; stroke-width: 1.5; stroke-linecap: round"/>
+    <path d="M 133.305436 84.391569 
+L 136.905436 86.191569 
+L 133.305436 87.991569 
+z
+" clip-path="url(#p0471eea038)" style="fill: #e07b39; stroke: #e07b39; stroke-width: 1.5; stroke-linecap: round"/>
+   </g>
+   <g id="patch_3">
+    <path d="M 238.339642 86.191569 
+Q 251.068664 86.191569 262.120636 86.191569 
+" clip-path="url(#p0471eea038)" style="fill: none; stroke: #e07b39; stroke-width: 1.5; stroke-linecap: round"/>
+    <path d="M 258.520636 84.391569 
+L 262.120636 86.191569 
+L 258.520636 87.991569 
+z
+" clip-path="url(#p0471eea038)" style="fill: #e07b39; stroke: #e07b39; stroke-width: 1.5; stroke-linecap: round"/>
+   </g>
+   <g id="patch_4">
+    <path d="M 188.46 120.624073 
+Q 188.46 138.08523 188.46 153.869336 
+" clip-path="url(#p0471eea038)" style="fill: none; stroke: #e07b39; stroke-width: 1.5; stroke-linecap: round"/>
+    <path d="M 190.26 150.269336 
+L 188.46 153.869336 
+L 186.66 150.269336 
+z
+" clip-path="url(#p0471eea038)" style="fill: #e07b39; stroke: #e07b39; stroke-width: 1.5; stroke-linecap: round"/>
+   </g>
+   <g id="patch_5">
+    <path d="M 138.580358 189.975249 
+Q 125.851336 189.975249 114.35215 189.975249 
+" clip-path="url(#p0471eea038)" style="fill: none; stroke-dasharray: 4.07,1.76; stroke-dashoffset: 0; stroke: #7a7a7a; stroke-width: 1.1; stroke-linecap: round"/>
+    <path d="M 117.15215 191.375249 
+L 114.35215 189.975249 
+L 117.15215 188.575249 
+z
+" clip-path="url(#p0471eea038)" style="fill: #7a7a7a; stroke-dasharray: 4.07,1.76; stroke-dashoffset: 0; stroke: #7a7a7a; stroke-width: 1.1; stroke-linecap: round"/>
+   </g>
+   <g id="patch_6">
+    <path d="M 18.31464 119.488833 
+L 108.17496 119.488833 
+Q 112.59432 119.488833 112.59432 116.894241 
+L 112.59432 55.488897 
+Q 112.59432 52.894305 108.17496 52.894305 
+L 18.31464 52.894305 
+Q 13.89528 52.894305 13.89528 55.488897 
+L 13.89528 116.894241 
+Q 13.89528 119.488833 18.31464 119.488833 
+z
+" clip-path="url(#p0471eea038)" style="fill: #ffffff; stroke: #31576d; stroke-width: 1.3; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_7">
+    <path d="M 143.52984 119.488833 
+L 233.39016 119.488833 
+Q 237.80952 119.488833 237.80952 116.894241 
+L 237.80952 55.488897 
+Q 237.80952 52.894305 233.39016 52.894305 
+L 143.52984 52.894305 
+Q 139.11048 52.894305 139.11048 55.488897 
+L 139.11048 116.894241 
+Q 139.11048 119.488833 143.52984 119.488833 
+z
+" clip-path="url(#p0471eea038)" style="fill: #ffffff; stroke: #31576d; stroke-width: 1.3; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_8">
+    <path d="M 268.74504 119.488833 
+L 358.60536 119.488833 
+Q 363.02472 119.488833 363.02472 116.894241 
+L 363.02472 55.488897 
+Q 363.02472 52.894305 358.60536 52.894305 
+L 268.74504 52.894305 
+Q 264.32568 52.894305 264.32568 55.488897 
+L 264.32568 116.894241 
+Q 264.32568 119.488833 268.74504 119.488833 
+z
+" clip-path="url(#p0471eea038)" style="fill: #ffffff; stroke: #31576d; stroke-width: 1.3; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_9">
+    <path d="M 143.52984 223.272513 
+L 233.39016 223.272513 
+Q 237.80952 223.272513 237.80952 220.677921 
+L 237.80952 159.272577 
+Q 237.80952 156.677985 233.39016 156.677985 
+L 143.52984 156.677985 
+Q 139.11048 156.677985 139.11048 159.272577 
+L 139.11048 220.677921 
+Q 139.11048 223.272513 143.52984 223.272513 
+z
+" clip-path="url(#p0471eea038)" style="fill: #ffffff; stroke: #31576d; stroke-width: 1.3; stroke-linejoin: miter"/>
+   </g>
+   <g id="text_1">
+    <text style="font-size: 10.5px; font-family: 'Microsoft YaHei', 'DejaVu Sans'; text-anchor: middle" x="188.46" y="13.164609" transform="rotate(-0 188.46 13.164609)">图8  仿真平台四模块架构</text>
+   </g>
+   <g id="patch_10">
+    <path d="M 17.57808 66.083481 
+L 108.91152 66.083481 
+Q 111.85776 66.083481 111.85776 64.353753 
+L 111.85776 55.056465 
+Q 111.85776 53.326737 108.91152 53.326737 
+L 17.57808 53.326737 
+Q 14.63184 53.326737 14.63184 55.056465 
+L 14.63184 64.353753 
+Q 14.63184 66.083481 17.57808 66.083481 
+z
+" clip-path="url(#p0471eea038)" style="fill: #dce9f5; stroke: #31576d; stroke-width: 1.2; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_11">
+    <path d="M 142.79328 66.083481 
+L 234.12672 66.083481 
+Q 237.07296 66.083481 237.07296 64.353753 
+L 237.07296 55.056465 
+Q 237.07296 53.326737 234.12672 53.326737 
+L 142.79328 53.326737 
+Q 139.84704 53.326737 139.84704 55.056465 
+L 139.84704 64.353753 
+Q 139.84704 66.083481 142.79328 66.083481 
+z
+" clip-path="url(#p0471eea038)" style="fill: #dce9f5; stroke: #31576d; stroke-width: 1.2; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_12">
+    <path d="M 268.00848 66.083481 
+L 359.34192 66.083481 
+Q 362.28816 66.083481 362.28816 64.353753 
+L 362.28816 55.056465 
+Q 362.28816 53.326737 359.34192 53.326737 
+L 268.00848 53.326737 
+Q 265.06224 53.326737 265.06224 55.056465 
+L 265.06224 64.353753 
+Q 265.06224 66.083481 268.00848 66.083481 
+z
+" clip-path="url(#p0471eea038)" style="fill: #dce9f5; stroke: #31576d; stroke-width: 1.2; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_13">
+    <path d="M 142.79328 169.867161 
+L 234.12672 169.867161 
+Q 237.07296 169.867161 237.07296 168.137433 
+L 237.07296 158.840145 
+Q 237.07296 157.110417 234.12672 157.110417 
+L 142.79328 157.110417 
+Q 139.84704 157.110417 139.84704 158.840145 
+L 139.84704 168.137433 
+Q 139.84704 169.867161 142.79328 169.867161 
+z
+" clip-path="url(#p0471eea038)" style="fill: #dce9f5; stroke: #31576d; stroke-width: 1.2; stroke-linejoin: miter"/>
+   </g>
+   <g id="text_2">
+    <text style="font-weight: 700; font-size: 8.4px; font-family: 'Microsoft YaHei', 'DejaVu Sans'; text-anchor: middle; fill: #1f4e79" x="63.2448" y="62.257831" transform="rotate(-0 63.2448 62.257831)">① 数据导入</text>
+   </g>
+   <g id="text_3">
+    <text style="font-size: 7px; font-family: 'Microsoft YaHei', 'DejaVu Sans'; text-anchor: start; fill: #333333" x="21.99744" y="74.171426" transform="rotate(-0 21.99744 74.171426)">· IEEE33 节点（已实现）</text>
+   </g>
+   <g id="text_4">
+    <text style="font-size: 7px; font-family: 'Microsoft YaHei', 'DejaVu Sans'; text-anchor: start; fill: #333333" x="21.99744" y="85.431611" transform="rotate(-0 21.99744 85.431611)">· VPP 参数表</text>
+   </g>
+   <g id="text_5">
+    <text style="font-size: 7px; font-family: 'Microsoft YaHei', 'DejaVu Sans'; text-anchor: start; fill: #333333" x="21.99744" y="96.65789" transform="rotate(-0 21.99744 96.65789)">· 24h/96 点预测场景</text>
+   </g>
+   <g id="text_6">
+    <text style="font-size: 7px; font-family: 'Microsoft YaHei', 'DejaVu Sans'; text-anchor: start; fill: #333333" x="21.99744" y="107.918075" transform="rotate(-0 21.99744 107.918075)">· 碳参数</text>
+   </g>
+   <g id="text_7">
+    <text style="font-weight: 700; font-size: 8.4px; font-family: 'Microsoft YaHei', 'DejaVu Sans'; text-anchor: middle; fill: #1f4e79" x="188.46" y="62.265706" transform="rotate(-0 188.46 62.265706)">② 日前调度</text>
+   </g>
+   <g id="text_8">
+    <text style="font-size: 7px; font-family: 'Microsoft YaHei', 'DejaVu Sans'; text-anchor: start; fill: #333333" x="147.21264" y="74.167598" transform="rotate(-0 147.21264 74.167598)">· 均值鲁棒申报</text>
+   </g>
+   <g id="text_9">
+    <text style="font-size: 7px; font-family: 'Microsoft YaHei', 'DejaVu Sans'; text-anchor: start; fill: #333333" x="147.21264" y="85.42122" transform="rotate(-0 147.21264 85.42122)">· LP 出清 + 节点电价</text>
+   </g>
+   <g id="text_10">
+    <text style="font-size: 7px; font-family: 'Microsoft YaHei', 'DejaVu Sans'; text-anchor: start; fill: #333333" x="147.21264" y="96.685234" transform="rotate(-0 147.21264 96.685234)">· 碳市场撮合</text>
+   </g>
+   <g id="text_11">
+    <text style="font-size: 7px; font-family: 'Microsoft YaHei', 'DejaVu Sans'; text-anchor: start; fill: #333333" x="147.21264" y="107.907684" transform="rotate(-0 147.21264 107.907684)">· 合同与初始持仓</text>
+   </g>
+   <g id="text_12">
+    <text style="font-weight: 700; font-size: 8.4px; font-family: 'Microsoft YaHei', 'DejaVu Sans'; text-anchor: middle; fill: #1f4e79" x="313.6752" y="62.274237" transform="rotate(-0 313.6752 62.274237)">③ 日内滚动</text>
+   </g>
+   <g id="text_13">
+    <text style="font-size: 7px; font-family: 'Microsoft YaHei', 'DejaVu Sans'; text-anchor: start; fill: #333333" x="272.42784" y="74.202051" transform="rotate(-0 272.42784 74.202051)">· 96 步多智能体策略</text>
+   </g>
+   <g id="text_14">
+    <text style="font-size: 7px; font-family: 'Microsoft YaHei', 'DejaVu Sans'; text-anchor: start; fill: #333333" x="272.42784" y="85.431611" transform="rotate(-0 272.42784 85.431611)">· 碳窗口 8/16/22</text>
+   </g>
+   <g id="text_15">
+    <text style="font-size: 7px; font-family: 'Microsoft YaHei', 'DejaVu Sans'; text-anchor: start; fill: #333333" x="272.42784" y="96.702187" transform="rotate(-0 272.42784 96.702187)">· 交付与潮流校验</text>
+   </g>
+   <g id="text_16">
+    <text style="font-size: 7px; font-family: 'Microsoft YaHei', 'DejaVu Sans'; text-anchor: start; fill: #333333" x="272.42784" y="107.914794" transform="rotate(-0 272.42784 107.914794)">· 滚动执行/明细查看</text>
+   </g>
+   <g id="text_17">
+    <text style="font-weight: 700; font-size: 8.4px; font-family: 'Microsoft YaHei', 'DejaVu Sans'; text-anchor: middle; fill: #1f4e79" x="188.46" y="166.053979" transform="rotate(-0 188.46 166.053979)">④ 结果分析</text>
+   </g>
+   <g id="text_18">
+    <text style="font-size: 7px; font-family: 'Microsoft YaHei', 'DejaVu Sans'; text-anchor: start; fill: #333333" x="147.21264" y="177.955106" transform="rotate(-0 147.21264 177.955106)">· 随机日成本对比</text>
+   </g>
+   <g id="text_19">
+    <text style="font-size: 7px; font-family: 'Microsoft YaHei', 'DejaVu Sans'; text-anchor: start; fill: #333333" x="147.21264" y="189.208182" transform="rotate(-0 147.21264 189.208182)">· CVaR 尾部风险</text>
+   </g>
+   <g id="text_20">
+    <text style="font-size: 7px; font-family: 'Microsoft YaHei', 'DejaVu Sans'; text-anchor: start; fill: #333333" x="147.21264" y="200.444851" transform="rotate(-0 147.21264 200.444851)">· 多方法对比</text>
+   </g>
+   <g id="text_21">
+    <text style="font-size: 7px; font-family: 'Microsoft YaHei', 'DejaVu Sans'; text-anchor: start; fill: #333333" x="147.21264" y="211.698474" transform="rotate(-0 147.21264 211.698474)">· 图表与 CSV 导出</text>
+   </g>
+   <g id="text_22">
+    <g id="patch_14">
+     <path d="M 193.9842 146.301956 
+L 207.1842 146.301956 
+Q 208.1742 146.301956 208.1742 145.311956 
+L 208.1742 130.854862 
+Q 208.1742 129.864862 207.1842 129.864862 
+L 193.9842 129.864862 
+Q 192.9942 129.864862 192.9942 130.854862 
+L 192.9942 145.311956 
+Q 192.9942 146.301956 193.9842 146.301956 
+z
+" style="fill: #ffffff; opacity: 0.85"/>
+    </g>
+    <text style="font-size: 6.6px; font-family: 'Microsoft YaHei', 'DejaVu Sans'; fill: #e07b39" transform="translate(193.9842 136.403052)">结果</text>
+    <text style="font-size: 6.6px; font-family: 'Microsoft YaHei', 'DejaVu Sans'; fill: #e07b39" transform="translate(193.9842 143.624896)">汇总</text>
+   </g>
+   <g id="text_23">
+    <g id="patch_15">
+     <path d="M 113.0524 186.864627 
+L 138.6524 186.864627 
+Q 139.6124 186.864627 139.6124 185.904627 
+L 139.6124 178.910752 
+Q 139.6124 177.950752 138.6524 177.950752 
+L 113.0524 177.950752 
+Q 112.0924 177.950752 112.0924 178.910752 
+L 112.0924 185.904627 
+Q 112.0924 186.864627 113.0524 186.864627 
+z
+" style="fill: #ffffff; opacity: 0.85"/>
+    </g>
+    <text style="font-size: 6.4px; font-family: 'Microsoft YaHei', 'DejaVu Sans'; text-anchor: middle; fill: #7a7a7a" x="125.8524" y="184.282752" transform="rotate(-0 125.8524 184.282752)">参数回灌</text>
+   </g>
+   <g id="text_24">
+    <g id="patch_16">
+     <path d="M 15.3684 235.582867 
+L 319.272853 235.582867 
+Q 320.247853 235.582867 320.247853 234.607867 
+L 320.247853 227.504712 
+Q 320.247853 226.529712 319.272853 226.529712 
+L 15.3684 226.529712 
+Q 14.3934 226.529712 14.3934 227.504712 
+L 14.3934 234.607867 
+Q 14.3934 235.582867 15.3684 235.582867 
+z
+" style="fill: #ffffff; opacity: 0.85"/>
+    </g>
+    <text style="font-size: 6.5px; font-family: 'Microsoft YaHei', 'DejaVu Sans'; text-anchor: start; fill: #555555" x="15.3684" y="232.96065" transform="rotate(-0 15.3684 232.96065)">配置驱动：YAML 管算例参数；结果导出 CSV/JSON；当前实现 33 节点 4 VPP，69/123 节点为后续扩展</text>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="p0471eea038">
+   <rect x="4.32" y="19.164609" width="368.28" height="216.216"/>
+  </clipPath>
+ </defs>
+</svg>

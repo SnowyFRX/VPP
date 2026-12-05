@@ -1,0 +1,15 @@
+[theme]
+base = "light"
+primaryColor = "#1c1c1c"
+backgroundColor = "#f7f4ed"
+secondaryBackgroundColor = "#f7f4ed"
+textColor = "#1c1c1c"
+font = "sans serif"
+
+[server]
+enableAgentApi = true
+# 3D 沙盘页通过 /app/static/sandbox/ 嵌入 frontend3d 构建产物
+enableStaticServing = true
+
+[browser]
+gatherUsageStats = false

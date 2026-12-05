@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DOODLE GRID · 多VPP电碳竞价 3D 沙盘</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23f7f2e7'/%3E%3Ccircle cx='16' cy='16' r='9' fill='none' stroke='%232b4a9b' stroke-width='2.5'/%3E%3Cpath d='M16 3v6M16 23v6M3 16h6M23 16h6' stroke='%23c0392b' stroke-width='2.5'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="/src/style.css" />
+</head>
+<body>
+  <div id="scene"></div>
+
+  <!-- 顶栏 -->
+  <header id="topbar">
+    <div id="brand">DOODLE GRID <span>· 多VPP电碳竞价沙盘</span></div>
+    <span id="dataBadge" class="badge demo">演示数据</span>
+    <div id="topBtns">
+      <button id="btnImport" class="hbtn">导入数据</button>
+      <button id="btnColor" class="hbtn">着色：电压</button>
+      <button id="btnAblation" class="hbtn">机制：完整框架</button>
+      <button id="btnIsolate" class="hbtn">聚焦：关</button>
+      <button id="btnPanels" class="hbtn icon" title="收起 / 展开两侧面板，把画面让给沙盘">面板</button>
+      <button id="btnFull" class="hbtn icon" title="全屏（Esc 退出）">全屏</button>
+      <button id="btnHelp" class="hbtn">说明</button>
+    </div>
+  </header>
+
+  <div id="ablBanner" class="hidden"></div>
+
+  <!-- 左侧：指标 -->
+  <aside id="leftPanel" class="panel">
+    <div class="ptitle">实验汇总（metrics）</div>
+    <div id="metrics"></div>
+    <div class="ptitle" style="margin-top:10px">当前时刻</div>
+    <div id="liveStats"></div>
+  </aside>
+
+  <!-- 右侧：图表/对比 -->
+  <aside id="rightPanel" class="panel">
+    <div id="tabs">
+      <button class="tabBtn active" data-target="tabPageCharts">曲线</button>
+      <button class="tabBtn" data-target="tabPageCompare">对比</button>
+      <button class="tabBtn" data-target="tabPageSens">敏感性</button>
+    </div>
+    <div id="tabPageCharts" class="tabPage">
+      <canvas id="chartLmp" class="chart"></canvas>
+      <canvas id="chartProfit" class="chart"></canvas>
+      <canvas id="chartCarbon" class="chart"></canvas>
+      <canvas id="chartVolt" class="chart"></canvas>
+    </div>
+    <div id="tabPageCompare" class="tabPage hidden">
+      <div class="ptitle">机制消融（真实结果）</div>
+      <div id="ablationTable"></div>
+      <div class="ptitle">方法对比 · 10日蒙特卡洛</div>
+      <div id="mcTable"></div>
+    </div>
+    <div id="tabPageSens" class="tabPage hidden">
+      <div class="ptitle">附录E 敏感性（真实结果）</div>
+      <div id="sensTable"></div>
+    </div>
+  </aside>
+
+  <!-- 底部：时间轴 -->
+  <footer id="bottomBar" class="panel">
+    <button id="btnPlay" class="hbtn big">▶ 播放</button>
+    <select id="speed" class="hbtn">
+      <option value="1">1×</option>
+      <option value="4" selected>4×</option>
+      <option value="8">8×</option>
+      <option value="16">16×</option>
+    </select>
+    <div id="timelineWrap">
+      <div id="timelineMarks"></div>
+      <input id="timeline" type="range" min="0" max="95" value="0" step="1" />
+    </div>
+    <span id="timeLabel">00:00 · 第 0/95 步</span>
+  </footer>
+
+  <!-- 拾取信息 -->
+  <div id="infoPop" class="panel hidden">
+    <button id="infoClose" class="xbtn">×</button>
+    <div id="infoBody"></div>
+  </div>
+
+  <!-- 碳窗口弹窗 -->
+  <div id="carbonModal" class="modal hidden">
+    <div class="modalCard panel">
+      <button id="carbonClose" class="xbtn">×</button>
+      <div id="carbonBody"></div>
+    </div>
+  </div>
+
+  <!-- 说明 -->
+  <div id="helpOverlay" class="modal hidden">
+    <div class="modalCard panel wide">
+      <button id="helpClose" class="xbtn">×</button>
+      <div class="mtitle">操作与数据说明</div>
+      <ul class="helpList">
+        <li><b>沙盘视角</b>：拖拽旋转 / 滚轮缩放（朝指针位置缩放）/ 右键平移；点击母线或 VPP 分区查看详情（信息卡跟随所选对象）。</li>
+        <li><b>面板与全屏</b>：顶栏「面板」一键收起两侧面板，把画面让给沙盘；「全屏」铺满整屏（Esc 退出）。嵌入仿真平台时自动跳过主菜单，直接进入沙盘。</li>
+        <li><b>聚焦</b>：开"聚焦"后点击母线/VPP，只保留其供电路径，其余网架与分区淡出；再点"聚焦：开"关闭。</li>
+        <li><b>回放</b>：空格 播放/暂停；底部时间轴拖动回看；红 tick=碳窗口（32/64/88 步），橙带=阻塞时段。</li>
+        <li><b>着色</b>：电压模式蓝→红对应 1.04→0.93 p.u.；电价模式按节点 LMP（0.45→0.60）。</li>
+        <li><b>机制切换</b>：切到"无网络约束"查看消融对比——红叉与负载率来自真实 ablation_compare.csv。</li>
+        <li><b>导入</b>：支持数据字典全部 9 类文件（CSV 带 BOM、中文列名原样、缺字段报错、v2_* 自动开方）。</li>
+      </ul>
+      <div class="mtitle" style="margin-top:8px">数据诚实性</div>
+      <ul class="helpList">
+        <li>默认<b>演示数据</b>：阻塞时段、电价、碳价、消融、蒙特卡洛等关键数值取自 vpp_sim 真实运行结果（load_peak, seed=42, rule）；其余曲线为保持锚点一致的示意插值。</li>
+        <li>逐节点电压由 Vmin/Vmax 按电气距离插值（<b>bus18 为真实值</b>）；能量流方向/强度由合同购电与 VPP 申报驱动，为<b>示意</b>，非逐支路真实潮流。</li>
+        <li>设备动画（风机转速、储能 SOC、燃气烟雾）为示意。导入真实 CSV 后，对应部分全部替换为真实数据。</li>
+      </ul>
+    </div>
+  </div>
+
+  <div id="toast" class="toast hidden"></div>
+  <input id="fileInput" type="file" multiple accept=".csv,.json" style="display:none" />
+
+  <!-- 主菜单 -->
+  <div id="menu">
+    <div id="menuCard">
+      <svg id="menuDoodle" viewBox="0 0 120 60" width="150">
+        <path d="M10 50 Q30 20 50 45 T90 40" fill="none" stroke="#2b4a9b" stroke-width="2" stroke-linecap="round" class="draw"/>
+        <circle cx="95" cy="18" r="9" fill="none" stroke="#c0392b" stroke-width="2" class="draw"/>
+        <path d="M95 5 v-4 M95 31 v4 M82 18 h-4 M108 18 h4" stroke="#c0392b" stroke-width="2" class="draw"/>
+      </svg>
+      <h1>DOODLE GRID</h1>
+      <p class="subtitle">多VPP电碳两阶段竞价 · 画在作业本上的 3D 沙盘</p>
+      <p class="subnote">IEEE 33 节点 · 4 VPP · 日前鲁棒合同 + 日内 96 步回放</p>
+      <div id="menuBtns">
+        <button id="menuPlay" class="hbtn big">▶ 进入沙盘</button>
+        <button id="menuImport" class="hbtn">导入真实数据</button>
+        <button id="menuHelp" class="hbtn">说明</button>
+      </div>
+      <p class="foot">数据来源：vpp_sim 仿真平台真实输出 · 演示模式关键数值为真实结果锚点</p>
+    </div>
+  </div>
+
+  <script type="module" src="/src/main.ts"></script>
+</body>
+</html>

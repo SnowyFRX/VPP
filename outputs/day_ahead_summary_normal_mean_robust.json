@@ -1,0 +1,15 @@
+{
+  "scenario": "normal",
+  "method": "mean_robust",
+  "radius": 1.0,
+  "seed": 42,
+  "n_periods_solved": 24,
+  "lmp_mean": 0.49354871808674994,
+  "lmp_spread_max": 0.0,
+  "carbon_price_final": 83.65427000000001,
+  "relax_total": 0.0,
+  "pgrid_total_kwh": 54919.034790128775,
+  "bid_total_mwh": -5.1594404077849,
+  "v2_min": 0.9301338515122343,
+  "v2_max": 1.0816000000000001
+}

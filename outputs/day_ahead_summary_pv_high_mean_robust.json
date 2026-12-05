@@ -1,0 +1,15 @@
+{
+  "scenario": "pv_high",
+  "method": "mean_robust",
+  "radius": 1.0,
+  "seed": 42,
+  "n_periods_solved": 24,
+  "lmp_mean": 0.45,
+  "lmp_spread_max": 0.0,
+  "carbon_price_final": 81.2,
+  "relax_total": 0.0,
+  "pgrid_total_kwh": 54878.696426317554,
+  "bid_total_mwh": -2.2960196389956296,
+  "v2_min": 0.8788578117797554,
+  "v2_max": 1.0816000000000001
+}

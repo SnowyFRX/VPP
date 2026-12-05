@@ -1,0 +1,15 @@
+{
+  "scenario": "load_peak",
+  "method": "mean_robust",
+  "radius": 1.0,
+  "seed": 42,
+  "n_periods_solved": 24,
+  "lmp_mean": 0.5107140080813133,
+  "lmp_spread_max": 0.10636368799999985,
+  "carbon_price_final": 84.02569937,
+  "relax_total": 0.0,
+  "pgrid_total_kwh": 69345.61680342216,
+  "bid_total_mwh": -9.259197680766496,
+  "v2_min": 0.9051775260383044,
+  "v2_max": 1.0816000000000001
+}

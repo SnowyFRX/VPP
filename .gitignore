@@ -1,0 +1,43 @@
+# Python / venv
+.venv/
+__pycache__/
+*.py[cod]
+*.pyo
+.pytest_cache/
+pytest-of-*/
+
+# pip temp dirs
+pip-build-tracker-*/
+pip-ephem-wheel-cache-*/
+pip-install-*/
+pip-unpack-*/
+
+# OS / IDE
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Optional local logs
+outputs/pip_install*.log
+
+# 3D 沙盘构建产物（scripts/sync_sandbox.py --build 可重建）
+frontend3d/node_modules/
+frontend3d/dist/
+app/static/sandbox/
+
+# 临时构建目录与界面截图脚本（开发期产物，可删）
+frontend3d/dist_new*/
+frontend3d/dist_v*/
+frontend3d/_*.mjs
+outputs/_stale_sandbox_assets/
+outputs/ui_shots*/
+outputs/ui_embed/
+
+# 诊断/中间图片：体积大且可由脚本重建（figures/ 里的论文图件仍保留）
+outputs/**/*.png
+outputs/*.png
+
+# 运行日志
+outputs/**/*.log
+*.log

@@ -1,0 +1,163 @@
+{
+  "generated_at": "2026-12-04T17:46:37",
+  "scenario": "load_peak",
+  "scenario_cn": "负荷高峰日",
+  "seed": 42,
+  "radius": 1.0,
+  "policy": "rule",
+  "cfg_net": {
+    "base_mva": 10.0,
+    "base_kv": 12.66,
+    "vmin": 0.93,
+    "vmax": 1.07,
+    "v_root": 1.04,
+    "smax_kva": 10000.0,
+    "smax_scale": 0.35,
+    "pgrid_max_kw": 4000.0,
+    "il_segments": [
+      [
+        300.0,
+        0.6
+      ],
+      [
+        400.0,
+        0.95
+      ],
+      [
+        500.0,
+        1.35
+      ]
+    ],
+    "rho_v": 5000.0,
+    "rho_l": 5000.0,
+    "s_scale": 0.01,
+    "c_grid": 0.45,
+    "c_sell": 0.32,
+    "c_imb": 1.2,
+    "T_da": 24,
+    "T_id": 96
+  },
+  "cfg_vpp": {
+    "scale": 0.25,
+    "vpps": [
+      {
+        "id": 1,
+        "node": 8,
+        "pv": 3.0,
+        "wt": 1.0,
+        "mt": 2.0,
+        "ess_p": 2.0,
+        "ess_e": 8.0,
+        "dr": 1.0
+      },
+      {
+        "id": 2,
+        "node": 15,
+        "pv": 2.0,
+        "wt": 1.0,
+        "mt": 2.0,
+        "ess_p": 1.0,
+        "ess_e": 4.0,
+        "dr": 1.0
+      },
+      {
+        "id": 3,
+        "node": 24,
+        "pv": 2.0,
+        "wt": 1.0,
+        "mt": 3.0,
+        "ess_p": 1.0,
+        "ess_e": 4.0,
+        "dr": 1.0
+      },
+      {
+        "id": 4,
+        "node": 30,
+        "pv": 3.0,
+        "wt": 1.0,
+        "mt": 2.0,
+        "ess_p": 2.0,
+        "ess_e": 8.0,
+        "dr": 1.0
+      }
+    ],
+    "ess_eta_ch": 0.95,
+    "ess_eta_dis": 0.95,
+    "ess_soc_min": 0.1,
+    "ess_soc_max": 0.9,
+    "ess_soc_init": 0.5,
+    "ess_soc_end": 0.5,
+    "mt_ramp_ratio": 0.5,
+    "mt_cost_a": 0.42,
+    "mt_cost_b": 0.0006,
+    "dr_cost": 0.3,
+    "load_ratio": 0.55
+  },
+  "cfg_carbon": {
+    "price_init": 80.0,
+    "price_floor": 50.0,
+    "price_cap": 150.0,
+    "kappa": 0.15,
+    "ext_supply": 0.35,
+    "eta_mt": 0.38,
+    "eta_grid": 0.5366,
+    "allowance_ratio": 0.95,
+    "short_penalty": 300.0,
+    "windows": [
+      32,
+      64,
+      88
+    ]
+  },
+  "cfg_scn": {
+    "seed": 42,
+    "n_train": 20,
+    "n_test": 10,
+    "n_val": 5,
+    "scenarios": [
+      "normal",
+      "pv_high",
+      "load_peak",
+      "carbon_volatile",
+      "extreme_dev"
+    ],
+    "multipliers": {
+      "normal": {
+        "pv": 1.0,
+        "wt": 1.0,
+        "load": 1.0,
+        "carbon": 1.0
+      },
+      "pv_high": {
+        "pv": 1.25,
+        "wt": 0.9,
+        "load": 0.9,
+        "carbon": 1.0
+      },
+      "load_peak": {
+        "pv": 0.85,
+        "wt": 0.8,
+        "load": 1.25,
+        "carbon": 1.05
+      },
+      "carbon_volatile": {
+        "pv": 1.0,
+        "wt": 1.0,
+        "load": 1.0,
+        "carbon": 1.6
+      },
+      "extreme_dev": {
+        "pv": 1.15,
+        "wt": 0.75,
+        "load": 1.15,
+        "carbon": 1.35
+      }
+    },
+    "err_sigma": {
+      "load": 0.06,
+      "pv": 0.12,
+      "wt": 0.15,
+      "carbon": 0.1
+    }
+  }
+}

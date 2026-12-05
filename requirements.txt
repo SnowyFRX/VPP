@@ -1,0 +1,42 @@
+# 多 VPP 电碳两阶段竞价仿真平台 · 运行依赖
+#
+# ── 安装（项目已带 .venv，正常无需重装）──────────────────
+# 已建好的解释器： D:\DSHSYBA\vpp_sim\.venv\Scripts\python.exe
+# 若 .venv 丢失或换机器，执行：
+#   python -m venv .venv
+#   .venv\Scripts\python.exe -m pip install -r requirements.txt
+#
+# 国内下载慢时加镜像（实测阿里云最快）：
+#   .venv\Scripts\python.exe -m pip install -r requirements.txt ^
+#       --index-url https://mirrors.aliyun.com/pypi/simple/ ^
+#       --trusted-host mirrors.aliyun.com
+#
+# ── 实测通过的两组版本（2026-12-01）─────────────────────
+#   A 组（本项目 .venv 当前使用，已跑通 43/139/32/40 全部验收）：
+#     python 3.12.10 · numpy 2.5.5 · scipy 1.18.1 · pandas 3.1.2
+#     matplotlib 3.11.2 · streamlit 1.67.0 · pyyaml 6.0.4 · pytest 9.2.0
+#   B 组（开发时自用，同样全绿）：
+#     python 3.12.14 · numpy 2.3.5 · pandas 2.3.3，其余同 A
+#   注意：pandas 3.x 与 2.x 是跨大版本，本项目两组都验证过，可放心用 3.x。
+#
+# 下方用下限约束便于安装；如需严格复现，可按 A 组精确 pin。
+
+# ── 必需 ──────────────────────────────────────────────
+numpy>=1.26
+scipy>=1.11          # 出清用 scipy.optimize.linprog(method='highs')
+pandas>=2.0
+matplotlib>=3.7
+pyyaml>=6.0
+streamlit>=1.30
+pytest>=7.4
+plotly>=5.20          # 交互式图表（缺失时自动回退静态 matplotlib 图）
+
+# ── 可选（缺失时自动降级，不报错）──────────────────────
+# gymnasium：96 步环境继承 gym.Env；缺失时 MarketEnv 退化为普通类，仍可运行
+# gymnasium>=0.29
+#
+# pandapower：仅 scripts/verify_flow.py 用来与标准算例交叉验证潮流
+# pandapower>=3.0
+#
+# torch：MASAC 训练需要；当前未接入（policies/masac.py 有两个 TODO）
+# torch>=2.0

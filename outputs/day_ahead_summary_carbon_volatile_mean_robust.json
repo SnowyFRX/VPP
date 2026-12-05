@@ -1,0 +1,15 @@
+{
+  "scenario": "carbon_volatile",
+  "method": "mean_robust",
+  "radius": 1.0,
+  "seed": 42,
+  "n_periods_solved": 24,
+  "lmp_mean": 0.49430319300131403,
+  "lmp_spread_max": 0.0,
+  "carbon_price_final": 88.18423496,
+  "relax_total": 0.0,
+  "pgrid_total_kwh": 54919.034790128775,
+  "bid_total_mwh": -5.1594404077849,
+  "v2_min": 0.9301338515122343,
+  "v2_max": 1.0816000000000001
+}

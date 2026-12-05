@@ -1,0 +1,172 @@
+{
+  "normal": {
+    "bids_min_mw": -0.4584719583493565,
+    "bids_max_mw": 0.49383241686437496,
+    "lmp_min": 0.45,
+    "lmp_max": 0.47588190451025214,
+    "lmp_lift_hours": [
+      19
+    ],
+    "vmin": 0.9602875855196137,
+    "vmax": 1.04,
+    "leaf_min": 0.9602875855196137,
+    "leaf_max": 1.0237232887395455,
+    "viol_reported": 0,
+    "viol_from_limits": 0,
+    "carbon_unique": [
+      80.0,
+      80.11054,
+      80.363271,
+      81.46017
+    ],
+    "carbon_change_steps": [
+      31,
+      63,
+      87
+    ],
+    "carbon_gross_buy_t": 1.2731999767960802,
+    "carbon_gross_sell_t": 0.9445078344735299,
+    "carbon_net_cash_yuan": 26.653539228998493,
+    "profit_start": 125.8,
+    "profit_end": 19358.2,
+    "profit_decreasing_steps": 1,
+    "profit_total_reported": 19358.155463704632,
+    "relax_total": 0.0
+  },
+  "pv_high": {
+    "bids_min_mw": -0.46499124833759786,
+    "bids_max_mw": 0.6441830535566708,
+    "lmp_min": 0.45,
+    "lmp_max": 0.45,
+    "lmp_lift_hours": [],
+    "vmin": 0.9623260241637741,
+    "vmax": 1.04,
+    "leaf_min": 0.9623260241637741,
+    "leaf_max": 1.0361121942640494,
+    "viol_reported": 0,
+    "viol_from_limits": 0,
+    "carbon_unique": [
+      80.0,
+      80.067337,
+      80.205981,
+      80.91744
+    ],
+    "carbon_change_steps": [
+      31,
+      63,
+      87
+    ],
+    "carbon_gross_buy_t": 1.2175934451188113,
+    "carbon_gross_sell_t": 0.9997629425446668,
+    "carbon_net_cash_yuan": 17.57876702726943,
+    "profit_start": 113.6,
+    "profit_end": 19895.5,
+    "profit_decreasing_steps": 1,
+    "profit_total_reported": 19895.503787169135,
+    "relax_total": 0.0
+  },
+  "load_peak": {
+    "bids_min_mw": -0.47151053832583933,
+    "bids_max_mw": 0.36776762444617467,
+    "lmp_min": 0.45,
+    "lmp_max": 0.5,
+    "lmp_lift_hours": [
+      18,
+      19
+    ],
+    "vmin": 0.9532993376601049,
+    "vmax": 1.04,
+    "leaf_min": 0.9532993376601049,
+    "leaf_max": 1.0084109276665532,
+    "viol_reported": 0,
+    "viol_from_limits": 0,
+    "carbon_unique": [
+      80.0,
+      80.349323,
+      81.192376,
+      83.892988
+    ],
+    "carbon_change_steps": [
+      31,
+      63,
+      87
+    ],
+    "carbon_gross_buy_t": 1.3197026718881812,
+    "carbon_gross_sell_t": 0.7913482124773529,
+    "carbon_net_cash_yuan": 43.47956212388054,
+    "profit_start": 133.7,
+    "profit_end": 18041.9,
+    "profit_decreasing_steps": 5,
+    "profit_total_reported": 18041.89113728442,
+    "relax_total": 0.0
+  },
+  "carbon_volatile": {
+    "bids_min_mw": -0.4584719583493565,
+    "bids_max_mw": 0.49383241686437496,
+    "lmp_min": 0.45,
+    "lmp_max": 0.47588190451025214,
+    "lmp_lift_hours": [
+      19
+    ],
+    "vmin": 0.9602875855196137,
+    "vmax": 1.04,
+    "leaf_min": 0.9602875855196137,
+    "leaf_max": 1.0237232887395455,
+    "viol_reported": 0,
+    "viol_from_limits": 0,
+    "carbon_unique": [
+      80.0,
+      80.896864,
+      82.005425,
+      84.426464
+    ],
+    "carbon_change_steps": [
+      31,
+      63,
+      87
+    ],
+    "carbon_gross_buy_t": 1.6648393019323673,
+    "carbon_gross_sell_t": 0.9538583728022337,
+    "carbon_net_cash_yuan": 58.69266264680881,
+    "profit_start": 125.8,
+    "profit_end": 19355.9,
+    "profit_decreasing_steps": 1,
+    "profit_total_reported": 19355.935284392028,
+    "relax_total": 0.0
+  },
+  "extreme_dev": {
+    "bids_min_mw": -0.47477018331996,
+    "bids_max_mw": 0.5578414989699972,
+    "lmp_min": 0.45,
+    "lmp_max": 0.5,
+    "lmp_lift_hours": [
+      18,
+      19
+    ],
+    "vmin": 0.9555765368736295,
+    "vmax": 1.04,
+    "leaf_min": 0.9555765368736295,
+    "leaf_max": 1.0241629965330417,
+    "viol_reported": 0,
+    "viol_from_limits": 0,
+    "carbon_unique": [
+      80.0,
+      80.708788,
+      81.698486,
+      84.493627
+    ],
+    "carbon_change_steps": [
+      31,
+      63,
+      87
+    ],
+    "carbon_gross_buy_t": 1.4913903292357023,
+    "carbon_gross_sell_t": 0.8585345982586261,
+    "carbon_net_cash_yuan": 52.228659888522394,
+    "profit_start": 124.4,
+    "profit_end": 20114.4,
+    "profit_decreasing_steps": 1,
+    "profit_total_reported": 20114.40808041184,
+    "relax_total": 0.0
+  }
+}

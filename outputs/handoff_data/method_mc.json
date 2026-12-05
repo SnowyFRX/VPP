@@ -1,0 +1,167 @@
+[
+  {
+    "scenario": "normal",
+    "scenario_cn": "正常日",
+    "method": "det",
+    "method_cn": "确定性",
+    "mean": 1483.2,
+    "std": 266.0,
+    "worst": 1843.4,
+    "cvar95": 1843.4,
+    "n": 10
+  },
+  {
+    "scenario": "normal",
+    "scenario_cn": "正常日",
+    "method": "box",
+    "method_cn": "传统鲁棒",
+    "mean": 3723.2,
+    "std": 187.5,
+    "worst": 4110.3,
+    "cvar95": 4110.3,
+    "n": 10
+  },
+  {
+    "scenario": "normal",
+    "scenario_cn": "正常日",
+    "method": "mean_robust",
+    "method_cn": "均值鲁棒",
+    "mean": 2092.7,
+    "std": 184.8,
+    "worst": 2473.6,
+    "cvar95": 2473.6,
+    "n": 10
+  },
+  {
+    "scenario": "pv_high",
+    "scenario_cn": "光伏大发日",
+    "method": "det",
+    "method_cn": "确定性",
+    "mean": 544.3,
+    "std": 320.3,
+    "worst": 1036.5,
+    "cvar95": 1036.5,
+    "n": 10
+  },
+  {
+    "scenario": "pv_high",
+    "scenario_cn": "光伏大发日",
+    "method": "box",
+    "method_cn": "传统鲁棒",
+    "mean": 2534.8,
+    "std": 186.7,
+    "worst": 2885.6,
+    "cvar95": 2885.6,
+    "n": 10
+  },
+  {
+    "scenario": "pv_high",
+    "scenario_cn": "光伏大发日",
+    "method": "mean_robust",
+    "method_cn": "均值鲁棒",
+    "mean": 926.3,
+    "std": 182.9,
+    "worst": 1223.6,
+    "cvar95": 1223.6,
+    "n": 10
+  },
+  {
+    "scenario": "load_peak",
+    "scenario_cn": "负荷高峰日",
+    "method": "det",
+    "method_cn": "确定性",
+    "mean": 4582.0,
+    "std": 304.7,
+    "worst": 5042.8,
+    "cvar95": 5042.8,
+    "n": 10
+  },
+  {
+    "scenario": "load_peak",
+    "scenario_cn": "负荷高峰日",
+    "method": "box",
+    "method_cn": "传统鲁棒",
+    "mean": 6249.6,
+    "std": 174.0,
+    "worst": 6594.0,
+    "cvar95": 6594.0,
+    "n": 10
+  },
+  {
+    "scenario": "load_peak",
+    "scenario_cn": "负荷高峰日",
+    "method": "mean_robust",
+    "method_cn": "均值鲁棒",
+    "mean": 4897.4,
+    "std": 192.1,
+    "worst": 5192.7,
+    "cvar95": 5192.7,
+    "n": 10
+  },
+  {
+    "scenario": "carbon_volatile",
+    "scenario_cn": "碳价波动日",
+    "method": "det",
+    "method_cn": "确定性",
+    "mean": 1813.5,
+    "std": 307.8,
+    "worst": 2250.5,
+    "cvar95": 2250.5,
+    "n": 10
+  },
+  {
+    "scenario": "carbon_volatile",
+    "scenario_cn": "碳价波动日",
+    "method": "box",
+    "method_cn": "传统鲁棒",
+    "mean": 3740.8,
+    "std": 192.1,
+    "worst": 4118.3,
+    "cvar95": 4118.3,
+    "n": 10
+  },
+  {
+    "scenario": "carbon_volatile",
+    "scenario_cn": "碳价波动日",
+    "method": "mean_robust",
+    "method_cn": "均值鲁棒",
+    "mean": 2198.1,
+    "std": 195.3,
+    "worst": 2550.6,
+    "cvar95": 2550.6,
+    "n": 10
+  },
+  {
+    "scenario": "extreme_dev",
+    "scenario_cn": "极端偏差日",
+    "method": "det",
+    "method_cn": "确定性",
+    "mean": 4080.7,
+    "std": 547.9,
+    "worst": 5121.9,
+    "cvar95": 5121.9,
+    "n": 10
+  },
+  {
+    "scenario": "extreme_dev",
+    "scenario_cn": "极端偏差日",
+    "method": "box",
+    "method_cn": "传统鲁棒",
+    "mean": 4844.5,
+    "std": 288.3,
+    "worst": 5256.3,
+    "cvar95": 5256.3,
+    "n": 10
+  },
+  {
+    "scenario": "extreme_dev",
+    "scenario_cn": "极端偏差日",
+    "method": "mean_robust",
+    "method_cn": "均值鲁棒",
+    "mean": 3972.5,
+    "std": 334.3,
+    "worst": 4472.6,
+    "cvar95": 4472.6,
+    "n": 10
+  }
+]

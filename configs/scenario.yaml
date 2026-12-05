@@ -1,0 +1,53 @@
+# 场景与误差设置
+seed: 42
+n_train: 20          # 训练场景样本数
+n_test: 10           # 测试场景样本数
+n_val: 5
+
+scenarios:
+  - normal           # 正常日
+  - pv_high          # 光伏大发日
+  - load_peak        # 负荷高峰日
+  - carbon_volatile  # 碳价波动日
+  - extreme_dev      # 极端偏差日
+
+# 各场景的乘子
+multipliers:
+  normal:
+    pv: 1.00
+    wt: 1.00
+    load: 1.00
+    carbon: 1.00
+  pv_high:
+    pv: 1.25
+    wt: 0.90
+    load: 0.90
+    carbon: 1.00
+  load_peak:
+    pv: 0.85
+    wt: 0.80
+    # 负荷乘子 1.25：峰值负荷约 4365 kW，超过主馈线可用容量（smax_scale=0.35
+    # → 3500 kVA），t=9 与 t=18–20 出现真实网络阻塞。
+    # 阻塞时系统调用可中断负荷（IL），其分段报价成为该时段节点电价，
+    # 平均电价由含碳基准 0.4929 抬到约 0.5968，节点价差 0.1064 元/kWh，零松弛。
+    # 负荷曲线为双峰（早 9 时、晚 19 时）；单峰曲线会让约束只在一点绑定，
+    # 图上看像一根孤立的针，且不反映真实配电网的持续高峰。
+    load: 1.25
+    carbon: 1.05
+  carbon_volatile:
+    pv: 1.00
+    wt: 1.00
+    load: 1.00
+    carbon: 1.60
+  extreme_dev:
+    pv: 1.15
+    wt: 0.75
+    load: 1.15
+    carbon: 1.35
+
+# 预测误差（相对标准差）
+err_sigma:
+  load: 0.06
+  pv: 0.12
+  wt: 0.15
+  carbon: 0.10

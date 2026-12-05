@@ -1,0 +1,232 @@
+/* 笔记本手绘风 UI */
+:root {
+  --paper: #f7f2e7;
+  --ink: #2b4a9b;
+  --ink-light: #6b83c4;
+  --red: #c0392b;
+  --green: #2e7d4f;
+  --pencil: #8a8f98;
+  --hand: "Kaiti SC", "KaiTi", "STKaiti", "Segoe Print", "Comic Sans MS", cursive;
+  /* 小字号正文/数值用：楷体在 12px 下笔画会糊，逐格对账读不清 */
+  --body: "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", "Segoe UI", sans-serif;
+  --num: "SF Mono", "Cascadia Mono", Consolas, "DejaVu Sans Mono", Menlo, monospace;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { width: 100%; height: 100%; overflow: hidden; overscroll-behavior: none; }
+body {
+  font-family: var(--hand);
+  background: var(--paper);
+  color: var(--ink);
+}
+
+/* ── 禁止误选中 ──
+   实测：从画布拖拽旋转、指针扫过面板时，浏览器会选中 66 个字符的面板文字，
+   手写体被选区高亮后看起来就像"莫名其妙变粗了"，而且拖拽手感被选区拖影打断。
+   界面文字一律不可选；只有弹窗正文与输入控件保留可选（方便复制表格数值）。 */
+body, #scene, .panel, .hbtn, .badge, #topbar, #bottomBar, #menu, .tabBtn, .mrow, table, th, td {
+  -webkit-user-select: none; user-select: none;
+  -webkit-touch-callout: none;
+}
+img, svg, canvas { -webkit-user-drag: none; }
+button, .hbtn, .tabBtn, .xbtn { cursor: pointer; }
+.panel, .ptitle, .mrow, #brand, .badge { cursor: default; }
+/* 弹窗里的说明与表格允许选中复制 */
+.modalCard, .modalCard * { -webkit-user-select: text; user-select: text; }
+input, select, textarea { -webkit-user-select: auto; user-select: auto; }
+/* 面板滚到头后不再把滚轮传给外层 Streamlit 页面（否则整页会被带着滚） */
+.panel, .modalCard { overscroll-behavior: contain; }
+::selection { background: rgba(43, 74, 155, 0.16); color: inherit; }
+
+#scene { position: fixed; inset: 0; }
+#scene canvas { display: block; }
+
+.hidden { display: none !important; }
+.red { color: var(--red); }
+.green { color: var(--green); }
+.muted { color: var(--pencil); font-size: 12px; }
+
+/* 手绘边框 */
+.panel, .hbtn, .badge, .modalCard {
+  background: rgba(247, 242, 231, 0.92);
+  border: 2px solid var(--ink);
+  border-radius: 255px 15px 225px 15px / 15px 225px 15px 255px;
+  box-shadow: 2px 3px 0 rgba(43, 74, 155, 0.18);
+}
+
+.hbtn {
+  font-family: var(--hand);
+  font-size: 14px;
+  color: var(--ink);
+  padding: 5px 12px;
+  cursor: pointer;
+  transition: transform 0.08s;
+}
+.hbtn:hover { transform: rotate(-1deg) scale(1.04); background: #fffdf5; }
+.hbtn.big { font-size: 17px; padding: 8px 18px; }
+.hbtn.danger { border-color: var(--red); color: var(--red); }
+
+.badge { font-size: 12px; padding: 3px 10px; }
+.badge.demo { color: var(--pencil); border-color: var(--pencil); }
+.badge.real { color: var(--green); border-color: var(--green); }
+
+/* 顶栏 */
+#topbar {
+  position: fixed; top: 10px; left: 12px; right: 12px;
+  display: flex; align-items: center; gap: 10px; z-index: 20;
+  pointer-events: none;
+}
+#topbar > * { pointer-events: auto; }
+#brand {
+  font-size: 20px; font-weight: bold; letter-spacing: 1px;
+  background: rgba(247,242,231,0.9); padding: 4px 12px;
+  border: 2px solid var(--ink);
+  border-radius: 255px 15px 225px 15px / 15px 225px 15px 255px;
+  transform: rotate(-0.6deg);
+}
+#brand span { font-size: 13px; color: var(--ink-light); font-weight: normal; }
+#topBtns { margin-left: auto; display: flex; gap: 8px; flex-wrap: wrap; }
+
+#ablBanner {
+  position: fixed; top: 62px; left: 50%; transform: translateX(-50%) rotate(-0.4deg);
+  z-index: 19; background: rgba(247,242,231,0.95);
+  border: 2px solid var(--red); color: var(--red);
+  padding: 6px 16px; font-size: 14px;
+  border-radius: 255px 15px 225px 15px / 15px 225px 15px 255px;
+}
+
+/* 侧栏 */
+.panel { padding: 10px 12px; }
+#leftPanel {
+  position: fixed; top: 64px; left: 12px; width: 250px; z-index: 15;
+  max-height: calc(100vh - 160px); overflow-y: auto;
+  transform: rotate(-0.3deg);
+}
+#rightPanel {
+  position: fixed; top: 64px; right: 12px; width: 320px; z-index: 15;
+  max-height: calc(100vh - 160px); overflow-y: auto;
+  transform: rotate(0.3deg);
+}
+.ptitle { font-size: 15px; font-weight: bold; border-bottom: 1.5px dashed var(--ink-light); padding-bottom: 3px; margin-bottom: 6px; }
+.mtitle { font-size: 15px; font-weight: bold; margin-bottom: 6px; }
+/* 标签不换行：原先标签被长数值挤到换行（「净收益(含零售)」断成两行），很难看 */
+.mrow { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; font-size: 13px; padding: 2.5px 0; border-bottom: 1px dotted rgba(107,131,196,0.35); }
+.mrow > span { white-space: nowrap; flex: 0 0 auto; }
+.mrow b { text-align: right; min-width: 0; font-family: var(--num); font-size: 12px; }
+#liveStats { display: flex; flex-direction: column; gap: 3px; font-size: 13px; font-family: var(--body); }
+#liveStats b { font-family: var(--num); }
+
+/* 标签页 */
+#tabs { display: flex; gap: 6px; margin-bottom: 8px; }
+.tabBtn {
+  font-family: var(--hand); font-size: 14px; background: none; border: none;
+  color: var(--pencil); cursor: pointer; padding: 2px 8px;
+  border-bottom: 2px solid transparent;
+}
+.tabBtn.active { color: var(--ink); border-bottom: 2px solid var(--red); font-weight: bold; }
+.chart { width: 100%; height: 124px; display: block; margin-bottom: 6px; }
+
+table { width: 100%; border-collapse: collapse; font-size: 12.5px; margin-bottom: 6px; font-family: var(--body); }
+th, td { padding: 3px 5px; text-align: left; border-bottom: 1px dotted rgba(107,131,196,0.4); }
+th { color: var(--ink-light); font-weight: normal; }
+/* 表格里的数字列右对齐并用等宽字体，方便上下行逐位比对 */
+td.num, th.num { text-align: right; font-family: var(--num); }
+.note { font-size: 12px; color: var(--pencil); margin: 4px 0 10px; line-height: 1.5; font-family: var(--body); }
+.sgroup { font-size: 13px; font-weight: bold; margin: 8px 0 3px; color: var(--ink); }
+
+/* 底部时间轴 */
+#bottomBar {
+  position: fixed; bottom: 12px; left: 50%; transform: translateX(-50%);
+  width: min(860px, calc(100vw - 24px)); z-index: 18;
+  display: flex; align-items: center; gap: 12px; padding: 10px 16px;
+}
+#timelineWrap { position: relative; flex: 1; height: 26px; }
+#timeline { width: 100%; position: absolute; bottom: 0; accent-color: var(--ink); cursor: pointer; }
+#timelineMarks { position: absolute; top: 0; left: 0; right: 0; height: 8px; }
+.mark { position: absolute; top: 0; width: 3px; height: 8px; transform: translateX(-50%); }
+.mark.carbon { background: var(--red); border-radius: 2px; }
+.mark.block { background: rgba(192, 57, 43, 0.35); width: 5px; }
+#timeLabel { font-size: 14px; min-width: 150px; text-align: right; }
+
+/* 弹窗 */
+.modal { position: fixed; inset: 0; z-index: 40; display: flex; align-items: center; justify-content: center; background: rgba(43, 74, 155, 0.08); }
+.modalCard { position: relative; max-width: 560px; width: calc(100vw - 40px); padding: 18px 22px; transform: rotate(-0.4deg); max-height: 84vh; overflow-y: auto; }
+.modalCard.wide { max-width: 680px; }
+.xbtn {
+  position: absolute; top: 8px; right: 12px; background: none; border: none;
+  font-size: 22px; color: var(--red); cursor: pointer; font-family: var(--hand);
+}
+.helpList { padding-left: 18px; font-size: 13.5px; line-height: 1.8; }
+
+/* 信息卡跟随选中对象（transform 由 main.ts 每帧写入） */
+#infoPop {
+  position: fixed; top: 0; left: 0; width: 300px; z-index: 25;
+  padding: 12px 14px; will-change: transform;
+  pointer-events: auto;
+}
+
+.toast {
+  position: fixed; top: 100px; left: 50%; transform: translateX(-50%);
+  z-index: 50; max-width: min(720px, 90vw); padding: 10px 18px; font-size: 13.5px;
+  background: rgba(247,242,231,0.97); border: 2px solid var(--green); color: var(--green);
+  border-radius: 255px 15px 225px 15px / 15px 225px 15px 255px;
+  line-height: 1.6;
+}
+.toast.err { border-color: var(--red); color: var(--red); }
+
+/* 主菜单 */
+#menu {
+  position: fixed; inset: 0; z-index: 60;
+  display: flex; align-items: center; justify-content: center;
+  background:
+    repeating-linear-gradient(transparent 0 40px, rgba(201,216,239,0.55) 40px 41.5px),
+    linear-gradient(90deg, transparent 0 84px, rgba(232,160,160,0.6) 84px 86px, transparent 86px),
+    var(--paper);
+}
+#menuCard { text-align: center; padding: 30px; max-width: 640px; }
+#menuCard h1 {
+  font-size: 64px; letter-spacing: 4px; color: var(--ink);
+  transform: rotate(-1.2deg);
+  text-shadow: 2px 2px 0 rgba(43,74,155,0.15);
+}
+.subtitle { font-size: 20px; margin-top: 10px; color: var(--ink); }
+.subnote { font-size: 14px; margin-top: 6px; color: var(--pencil); }
+#menuBtns { display: flex; gap: 14px; justify-content: center; margin-top: 26px; flex-wrap: wrap; }
+.foot { margin-top: 26px; font-size: 12px; color: var(--pencil); }
+#menuDoodle .draw { stroke-dasharray: 300; stroke-dashoffset: 300; animation: draw 2.4s ease forwards infinite alternate; }
+@keyframes draw { to { stroke-dashoffset: 0; } }
+
+/* 小屏适配：先收窄，再隐藏。
+   原来 1100px 就直接隐藏左面板，等于把「实验汇总 / 当前时刻」整块丢掉，
+   而这些恰恰是小屏上最该看到的数。改为先压缩宽度，低于 900px 才收掉左面板。 */
+@media (max-width: 1240px) {
+  #leftPanel { width: 214px; }
+  #rightPanel { width: 286px; }
+}
+@media (max-width: 1040px) {
+  #leftPanel { width: 210px; }
+  #rightPanel { width: 262px; }
+  .mrow { font-size: 12px; }
+  .mrow b { font-size: 11px; }
+}
+@media (max-width: 900px) {
+  #leftPanel { display: none; }
+  #rightPanel { width: 250px; }
+}
+@media (max-width: 760px) {
+  #rightPanel { display: none; }
+  #brand span { display: none; }
+}
+
+/* ── 面板开关 / 全屏 ──
+   嵌入 Streamlit 时可用宽度只有约 980px，两侧面板吃掉 474px，3D 场景只剩一半。
+   顶栏给一个开关一键收起两侧，把画面还给沙盘。 */
+.hbtn.icon { padding: 5px 9px; font-size: 13px; line-height: 1.1; }
+body.panels-off #leftPanel,
+body.panels-off #rightPanel { display: none; }
+
+/* ── 嵌入模式（Streamlit iframe 内）──
+   独立部署时顶栏副标题有空间；嵌入时宽度紧张，先收掉副标题。 */
+body.embedded #brand span { display: none; }
+body.embedded #topbar { top: 8px; }
+body.embedded #leftPanel, body.embedded #rightPanel { top: 58px; }
